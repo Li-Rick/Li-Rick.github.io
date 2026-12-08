@@ -1,5 +1,17 @@
 [
   {
+    "id": "n20",
+    "name": "时止则止，时行则行｜Agent 知道什么时候该停手吗？",
+    "title": "AgentAbstain: Do LLM Agents Know When Not to Act?",
+    "category": "论文精读",
+    "date": "2026-12-08",
+    "year": "2026",
+    "excerpt": "AgentAbstain 研究的是这种随条件改变而调整行动的能力。",
+    "minutes": 7,
+    "source": "AgentAbstain.md",
+    "body": "/content/notes/n20.md"
+  },
+  {
     "id": "n19",
     "name": "三角形科研法 -- 以AEPO为例",
     "title": "选取一条边，往第三个特性去靠。",
