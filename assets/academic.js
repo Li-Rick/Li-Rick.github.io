@@ -1,7 +1,12 @@
 const {escapeHTML:e,json}=window.Site,root=document.getElementById('academic-app');
 try{
 const notes=await json('/content/notes.json');
-root.innerHTML=`<div class="archive-banner"><span class="archive-big">${notes.length}<small>ENTRIES</small></span><div><strong>THE READING ARCHIVE</strong><p>智能体安全、提示词注入与授权边界。<br>阅读，连接，留下自己的注解。</p></div><span class="archive-glyph" aria-hidden="true">↗</span></div><div class="library-controls"><label class="search-box"><span>⌕</span><input type="search" id="note-search" placeholder="搜索标题、关键词或笔记内容" aria-label="搜索笔记"><kbd>/</kbd></label><label class="sort-label">排序 <select id="note-sort"><option value="new">最近更新</option><option value="name">标题 A–Z</option></select></label></div><div class="filter-tabs" role="group" aria-label="笔记分类">${['全部',...new Set(['论文精读','研究综述','阅读索引',...notes.map(n=>n.category).filter(Boolean)])].map((c,i)=>`<button data-category="${e(c)}" aria-pressed="${i===0}">${e(c)}<span>${c==='全部'?notes.length:notes.filter(n=>n.category===c).length}</span></button>`).join('')}</div><p class="result-count" aria-live="polite"></p><div class="note-list"></div><p class="archive-source">READ / THINK / CONNECT <span>笔记保留原始内容与写作日期。</span></p>`;
+const hiddenCategories = new Set(['阅读索引', 'agentic RL']);
+const categories = ['全部', ...new Set([
+  '论文精读', '研究综述',
+  ...notes.map(note => note.category).filter(category => category && !hiddenCategories.has(category))
+])];
+root.innerHTML=`<div class="archive-banner"><span class="archive-big">${notes.length}<small>ENTRIES</small></span><div><strong>THE READING ARCHIVE</strong><p>智能体安全、提示词注入与授权边界。<br>阅读，连接，留下自己的注解。</p></div><span class="archive-glyph" aria-hidden="true">↗</span></div><div class="library-controls"><label class="search-box"><span>⌕</span><input type="search" id="note-search" placeholder="搜索标题、关键词或笔记内容" aria-label="搜索笔记"><kbd>/</kbd></label><label class="sort-label">排序 <select id="note-sort"><option value="new">最近更新</option><option value="name">标题 A–Z</option></select></label></div><div class="filter-tabs" role="group" aria-label="笔记分类">${categories.map((c,i)=>`<button data-category="${e(c)}" aria-pressed="${i===0}">${e(c)}<span>${c==='全部'?notes.length:notes.filter(n=>n.category===c).length}</span></button>`).join('')}</div><p class="result-count" aria-live="polite"></p><div class="note-list"></div><p class="archive-source">READ / THINK / CONNECT <span>笔记保留原始内容与写作日期。</span></p>`;
 const search=root.querySelector('input'),sort=root.querySelector('select'),list=root.querySelector('.note-list');let category='全部',fullText=null,querySequence=0;
 async function render(){
 const sequence=++querySequence,q=search.value.trim().toLowerCase();
